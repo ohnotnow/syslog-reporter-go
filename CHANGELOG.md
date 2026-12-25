@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-25
+
+### Security
+- Release binaries are built with the current stable Go (1.27.5 at the
+  time of writing) rather than 1.27.3. That fixes seven vulnerabilities in
+  Go's standard library, including one that lets a crafted request to the
+  web UI's login form use excessive memory (GO-2026-7037). Update any
+  server running `serve`.
+
+### Changed
+- Dependency updates: the OpenAI and Anthropic SDKs, SQLite, goldmark,
+  `golang.org/x/crypto` and `golang.org/x/term`.
+- The CI and release workflows use the latest versions of their GitHub
+  Actions, run `go mod verify`, and pin govulncheck to v1.11.0.
+
 ## [1.1.0] - 2026-11-04
 
 Self-service onboarding. Giving someone access no longer means an admin
@@ -159,7 +174,8 @@ tables for the Noise review page); back it up first with
 
 Releases before 1.0.0 were pre-release; their history is in the git tags.
 
-[Unreleased]: https://github.com/ohnotnow/syslog-reporter-go/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/ohnotnow/syslog-reporter-go/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/ohnotnow/syslog-reporter-go/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/ohnotnow/syslog-reporter-go/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/ohnotnow/syslog-reporter-go/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/ohnotnow/syslog-reporter-go/compare/v0.34.0...v1.0.0
